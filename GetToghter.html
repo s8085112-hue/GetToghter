@@ -1,0 +1,123 @@
+# GetToghter
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetThogther | Upload Features</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: black; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .card { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+
+        /* Profile DP Styling */
+        .profile-section { text-align: center; position: relative; }
+        .dp-container {
+            width: 100px; height: 100px; 
+            margin: 0 auto 10px; 
+            border-radius: 50%; border: 3px solid #1877f2;
+            overflow: hidden; background: #eee;
+            position: relative; cursor: pointer;
+        }
+        #dp-preview { width: 100%; height: 100%; object-fit: cover; }
+        #dp-input { display: none; } /* Hide the ugly default button */
+
+        /* Post Upload Styling */
+        .upload-btn { background: #e4e6eb; padding: 8px; border-radius: 5px; cursor: pointer; display: inline-block; margin: 10px 0; }
+        #post-img-preview { width: 100%; border-radius: 8px; display: none; margin-top: 10px; }
+        textarea { width: 100%; height: 60px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; resize: none; }
+        .submit-post { background: #1877f2; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Profile Card (Set DP) -->
+    <div class="card profile-section">
+        <label for="dp-input">
+            <div class="dp-container">
+                <img id="dp-preview" src="https://via.placeholder.com/100" alt="Profile">
+            </div>
+            <p style="color: #1877f2; font-size: 0.9em; cursor: pointer;">Change Profile Picture</p>
+        </label>
+        <input type="file" id="dp-input" accept="image/*">
+         <!-- The Name Display -->
+    <h3 id="display-name">User Name</h3>
+    
+    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+    </div>
+    <!-- The Edit Form -->
+    <div class="edit-name-area">
+        <input type="text" id="name-input" placeholder="Enter new name" 
+               style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        <button onclick="updateName()" 
+                style="background: #1877f2; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">
+            Save Name
+        </button>
+    </div>
+</div>
+
+<script>
+    function updateName() {
+        // 1. Get the value from the input field
+        const newName = document.getElementById('name-input').value;
+        
+        // 2. Get the heading element where the name is displayed
+        const nameDisplay = document.getElementById('display-name');
+
+        // 3. Validation: Make sure the user actually typed something
+        if (newName.trim() !== "") {
+            nameDisplay.innerText = newName; // Update the UI
+            document.getElementById('name-input').value = ""; // Clear the input
+            alert("Name updated successfully!");
+        } else {
+            alert("Please enter a valid name.");
+        }
+    }
+</script>
+    </div>
+
+    <!-- Create Post Card (Upload Post) -->
+    <div class="card">
+        <textarea id="post-text" placeholder="What's happening?"></textarea>
+        
+        <label class="upload-btn" for="post-file">📸 Add Photo</label>
+        <input type="file" id="post-file" accept="image/*" style="display: none;">
+        
+        <!-- Preview of the image to be posted -->
+        <img id="post-img-preview" src="#" alt="Preview">
+        
+        <button class="submit-post" onclick="alert('Post logic would go to a database here!')">Post</button>
+    </div>
+
+</div>
+
+<script>
+    // Logic for Profile Picture (DP)
+    const dpInput = document.getElementById('dp-input');
+    const dpPreview = document.getElementById('dp-preview');
+
+    dpInput.onchange = evt => {
+        const [file] = dpInput.files;
+        if (file) {
+            dpPreview.src = URL.createObjectURL(file); // This creates a temporary link to your local image
+        }
+    }
+
+    // Logic for Post Image Preview
+    const postFile = document.getElementById('post-file');
+    const postImgPreview = document.getElementById('post-img-preview');
+
+    postFile.onchange = evt => {
+        const [file] = postFile.files;
+        if (file) {
+            postImgPreview.src = URL.createObjectURL(file);
+            postImgPreview.style.display = 'block'; // Show the image once selected
+        }
+    }
+</script>
+
+</body>
+</html>
